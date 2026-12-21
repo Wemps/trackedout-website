@@ -1,0 +1,41 @@
+    <!--
+      Head of dist/404.html, inserted by the static-routes plugin in
+      vite.config.ts. GitHub Pages serves 404.html for every path with no file
+      behind it, including the App Clip's /s/{code} and /c/{code} links.
+
+      Safari reads apple-itunes-app from the HTML it was served, not from tags
+      the app adds later, so the App Clip banner has to be in this file. It is
+      in every 404 response; anything that isn't a clip link redirects below
+      before the page renders.
+    -->
+    <meta name="apple-itunes-app" content="app-id=1541573890, app-clip-bundle-id=app.trackedout.trackedout.Clip, app-clip-display=card" />
+    <script>
+      (function (l) {
+        // A project site serves the repo from its own path segment, which
+        // belongs to the site root, not to the route. On a custom domain there
+        // is no such segment. Same test the router's basename uses.
+        var keep = l.hostname.endsWith('.github.io') ? 1 : 0;
+        var root = l.pathname.split('/').slice(0, 1 + keep).join('/') + '/';
+
+        // Clip links stay at their own URL: that URL is what the clip is
+        // launched with, and the banner above only shows on this page. The app
+        // boots right here. Its asset paths are relative ("./assets/…"), so
+        // point them back at the site root.
+        if (/^[sc]\/[^/]+\/?$/.test(l.pathname.slice(root.length))) {
+          var base = document.createElement('base');
+          base.href = root;
+          document.head.appendChild(base);
+          return;
+        }
+
+        // Everything else: encode the requested path into a query string the
+        // app decodes on boot (see the restore script in index.html).
+        l.replace(
+          l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+          l.pathname.split('/').slice(0, 1 + keep).join('/') + '/?/' +
+          l.pathname.slice(1).split('/').slice(keep).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+        );
+      }(window.location))
+    </script>

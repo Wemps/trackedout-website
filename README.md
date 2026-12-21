@@ -70,6 +70,19 @@ opens. Their generated `src/assets/logo-*.webp` are committed, so the site build
 them; you only need the originals back in `design/assets/` to re-run the logo half of the script.
 They are in the original Claude Design handoff bundle.
 
+## App Clip links
+
+`https://trackedout.app/s/{code}` and `/c/{code}` open the Tracked Out App Clip.
+
+- `public/.well-known/apple-app-site-association` (no extension) ties the domain to the app and
+  the clip. The deploy workflow fails if it is missing from `dist/` or isn't valid JSON, and stays
+  on `upload-pages-artifact@v3` because v4 drops dot-folders from the artifact.
+- Pages has no rewrites, so the links are served by `dist/404.html`, built from `index.html` plus
+  `src/404-head.html`. That head carries the `apple-itunes-app` tag Safari needs for the clip
+  card, and lets the app render the fallback page (`ClipLink.tsx`) in place for those paths.
+- `npm run preview` serves `index.html` for unknown paths, not `404.html`, so it shows the
+  fallback page but not the tag. Check the tag in `dist/404.html`.
+
 ## License
 
 All rights reserved. This repo is public for transparency; the code is not licensed for reuse.

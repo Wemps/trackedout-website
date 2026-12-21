@@ -1,0 +1,16 @@
+{
+  "appclips": {
+    "apps": ["S85DWK5JKV.app.trackedout.trackedout.Clip"]
+  },
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["S85DWK5JKV.app.trackedout.trackedout"],
+        "components": [
+          { "/": "/s/*", "comment": "day links" },
+          { "/": "/c/*", "comment": "crew links" }
+        ]
+      }
+    ]
+  }
+}

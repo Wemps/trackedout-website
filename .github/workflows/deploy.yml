@@ -46,6 +46,12 @@ jobs:
           VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID }}
           VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
 
+      # The App Clip and universal links need this file at
+      # https://trackedout.app/.well-known/apple-app-site-association.
+      - run: node -e "JSON.parse(require('fs').readFileSync('dist/.well-known/apple-app-site-association', 'utf8'))"
+
+      # Stay on v3 unless the dot-folder is handled: v4 leaves hidden files and
+      # folders out of the artifact, which drops .well-known/ without an error.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

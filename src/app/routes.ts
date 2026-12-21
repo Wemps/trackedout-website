@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+import { ClipLink } from "./components/ClipLink";
 import { Layout } from "./components/Layout";
 import { Landing } from "./components/Landing";
 import { NotFound } from "./components/NotFound";
@@ -8,6 +9,9 @@ import { Support } from "./components/Support";
  * The design is a single page; /support is the App Store listing's Support URL.
  * The legal pages the listing needs go here the same way. Each extra route also
  * gets a real HTML file at build time (STATIC_ROUTES in vite.config.ts).
+ *
+ * /s/:code and /c/:code are the App Clip's links. They can't have files of
+ * their own, so Pages serves them from 404.html (src/404-head.html).
  */
 
 /*
@@ -34,6 +38,8 @@ export const router = createBrowserRouter(
       children: [
         { index: true, Component: Landing },
         { path: "support", Component: Support },
+        { path: "s/:code", Component: ClipLink },
+        { path: "c/:code", Component: ClipLink },
         { path: "*", Component: NotFound },
       ],
     },
